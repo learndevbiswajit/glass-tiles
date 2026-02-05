@@ -7,6 +7,20 @@ export function QuantamCube(props) {
   const { nodes, materials, animations } = useGLTF('./cube.glb')
   const { actions } = useAnimations(animations, group)
 
+
+
+  useEffect(() => {
+  if (!materials) return
+
+  Object.values(materials).forEach((mat) => {
+    mat.transparent = true
+    mat.opacity = 0.0038   // 🔧 এখানে value change করো
+    mat.depthWrite = false // glass-like look এর জন্য
+  })
+}, [materials])
+
+
+
   
   useEffect(() => {
     const mixer = new AnimationMixer(group.current);
@@ -18,7 +32,7 @@ export function QuantamCube(props) {
     animationAction.play();
 
     const animate = () => {
-      mixer.update(0.015); // Adjust the animation speed here
+      mixer.update(0.003); // Adjust the animation speed here
       requestAnimationFrame(animate);
     };
 
@@ -34,11 +48,11 @@ export function QuantamCube(props) {
 
   return (
     <group ref={group} {...props} dispose={null}>
-      <group name="Scene">
-        <group name="Sketchfab_model" rotation={[-Math.PI / 2, 0, 0]}>
+      <group >
+        <group name="Sketchfab_model" >
           <group name="root">
-            <group name="GLTF_SceneRootNode" rotation={[Math.PI / 2, 0, 0]}>
-              <group name="Cube001_3" scale={5.653}>
+            <group name="GLTF_SceneRootNode">
+              <group name="Cube001_3" scale={1.653}>
                 <mesh
                   name="Object_10"
                   castShadow
@@ -47,7 +61,7 @@ export function QuantamCube(props) {
                   material={materials.material_3}
                 />
               </group>
-              <group name="Cube002_2" scale={5.653}>
+              <group name="Cube002_2" scale={1.653}>
                 <mesh
                   name="Object_8"
                   castShadow
@@ -56,7 +70,7 @@ export function QuantamCube(props) {
                   material={materials.material}
                 />
               </group>
-              <group name="Cube003_4" scale={5.653}>
+              <group name="Cube003_4" scale={1.653}>
                 <mesh
                   name="Object_12"
                   castShadow
@@ -65,7 +79,7 @@ export function QuantamCube(props) {
                   material={materials.material_4}
                 />
               </group>
-              <group name="Cube004_5" scale={5.653}>
+              <group name="Cube004_5" scale={1.653}>
                 <mesh
                   name="Object_14"
                   castShadow
@@ -74,7 +88,7 @@ export function QuantamCube(props) {
                   material={materials.material_5}
                 />
               </group>
-              <group name="Cube005_6" scale={5.653}>
+              <group name="Cube005_6" scale={1.653}>
                 <mesh
                   name="Object_16"
                   castShadow
@@ -83,7 +97,7 @@ export function QuantamCube(props) {
                   material={materials.material_6}
                 />
               </group>
-              <group name="Cube006_7" scale={5.653}>
+              <group name="Cube006_7" scale={1.653}>
                 <mesh
                   name="Object_18"
                   castShadow
@@ -92,7 +106,7 @@ export function QuantamCube(props) {
                   material={materials.material_7}
                 />
               </group>
-              <group name="Cube007_8" scale={5.653}>
+              <group name="Cube007_8" scale={1.653}>
                 <mesh
                   name="Object_20"
                   castShadow
@@ -101,7 +115,7 @@ export function QuantamCube(props) {
                   material={materials.material_8}
                 />
               </group>
-              <group name="Cube008_9" scale={5.653}>
+              <group name="Cube008_9" scale={1.653}>
                 <mesh
                   name="Object_22"
                   castShadow
@@ -110,7 +124,7 @@ export function QuantamCube(props) {
                   material={materials.material_9}
                 />
               </group>
-              <group name="Cube009_10" scale={5.653}>
+              <group name="Cube009_10" scale={1.653}>
                 <mesh
                   name="Object_24"
                   castShadow
@@ -119,7 +133,7 @@ export function QuantamCube(props) {
                   material={materials.material_10}
                 />
               </group>
-              <group name="Cube010_11" scale={5.653}>
+              <group name="Cube010_11" scale={1.653}>
                 <mesh
                   name="Object_26"
                   castShadow
